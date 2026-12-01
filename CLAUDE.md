@@ -42,4 +42,4 @@ Level `L2-satellite`. Default branch `main`.
 
 ## Before you start
 - `git fetch`; work from `origin/main` and name the commit you read.
-- The research rules and what is already established: https://raw.githubusercontent.com/scores-patch-points/penelope/main/BRIEF.md.
+- What has been tried and what is established: https://github.com/scores-patch-points/archive/blob/main/INDEX.md (private; or `gh api repos/scores-patch-points/archive/contents/INDEX.md -H "Accept: application/vnd.github.raw"`). Read it before you design an experiment; put finished or abandoned experiment work there.
