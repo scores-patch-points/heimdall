@@ -1,0 +1,32 @@
+[
+ {
+  "rule": "escape",
+  "file": "bridges/test/env.mjs",
+  "text": "const beside = (...p) => path.resolve(HERE, '../../..', ...p);"
+ },
+ {
+  "rule": "url",
+  "file": "src/main.js",
+  "text": "const FOLD_REPO = \"https://github.com/scores-patch-points/the-fold.git\";"
+ },
+ {
+  "rule": "url",
+  "file": "src/main.js",
+  "text": "const FOLD_WEB = \"https://scores-patch-points.github.io/the-fold/\";"
+ },
+ {
+  "rule": "absolute",
+  "file": "src/opencode-lane.test.mjs",
+  "text": "await code(DEFAULT_OPENCODE, { prompt: \"edit the project\", cwd: \"/Users/me/proj\" }, { fetchImpl });"
+ },
+ {
+  "rule": "absolute",
+  "file": "src/opencode-lane.test.mjs",
+  "text": "assert.equal(create.body.directory, \"/Users/me/proj\", \"the folder rides session create\");"
+ },
+ {
+  "rule": "absolute",
+  "file": "src/opencode-lane.test.mjs",
+  "text": "await code(DEFAULT_OPENCODE, { prompt: \"again\", sessionId: \"ses_9\", cwd: \"/Users/me/proj\" }, { fetchImpl: f2 });"
+ }
+]

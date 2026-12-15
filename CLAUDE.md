@@ -22,11 +22,11 @@ Level `L2-satellite`. Default branch `main`.
 - Doors:
   - TYPED GAP: no door is declared for this repo yet. Say so; do not guess one.
 - Gate (run it before you finish): `npm test`
-- Siblings: none declared
+- Siblings: none declared (never reached into: rule 15)
 
 ## Rules in every repo of the nexus
 1. Respect the boundary. If a repo's "Doesn't include" names your thing, it belongs in another holon: put it in the smallest holon whose boundary includes it.
-2. A typed gap beats a guess. An unknown repo, door, gate, prior or dataset is stated as a gap. A missing sibling or prior is a refusal that says how to get it, never a silent degrade.
+2. A typed gap beats a guess. An unknown repo, door, gate, prior or dataset is stated as a gap. A missing input or prior is a refusal that says how to get it, never a silent degrade.
 3. Start from the default branch of origin, not a stale branch, and say which commit you read.
 4. Read and write through the repo's declared door. Do not build a second reader or a second door beside it.
 5. Do not push, merge or change user-level configuration without the owner's yes. Commit only paths you can name.
@@ -39,6 +39,7 @@ Level `L2-satellite`. Default branch `main`.
 12. Smell is nearness only: an embedding may nominate where to look. It has no polarity or structure, so it is never consumed as a verdict, a yes or no, or a role; EOT or a witness closes the gap it points at.
 13. No hand-set lines: a threshold, rate, half-life or count line that decides what the system concludes is measured against a null or derived from the material, never typed in. One that is still typed in is declared as a typed gap.
 14. Classification is stigmergic: classes may be created by the traces that moves leave in a shared environment, and are not settled by a declared lookup table or a content classifier alone.
+15. A repo stands on its own. It never imports, links to, clones, fetches or depends on another repo, and never looks for one on disk. It may be handed a library or a data folder by whoever runs it (an argument, or an environment variable with no default), and without it refuses or states the gap. Never copy another repo's code or data in to satisfy this: that is the owner's call. The independence check in CI fails a change that adds such a link; a repo that still has links carries them in a recorded list that may only shrink, and says it is not yet independent.
 
 ## Before you start
 - `git fetch`; work from `origin/main` and name the commit you read.
