@@ -2,10 +2,13 @@
 
 > Generated from the nexus manifest (`scores-patch-points/nexus`). Do not edit by hand: change `nexus/nexus.json` or `nexus/cards/heimdall.md` in the map repo and regenerate; the map's tests catch drift.
 
-You are in one repo of the **nexus** (`scores-patch-points`): an interconnected body with **no wrong door**. Whichever repo you enter, you can learn the whole from it. The map: https://github.com/scores-patch-points/scores-patch-points.
+## No wrong door
+Every repo of the Fold is a door into the whole: there is **no wrong door**. Whichever one you land in, these two answers are the same. The map: https://github.com/scores-patch-points/scores-patch-points.
+- **To read a text:** there is one reader, Pāṇini: `readDocument` in `reader/reading.js` of [Panini](https://github.com/scores-patch-points/Panini). It turns a text into EOT, with kāraka roles and referents. It refuses to read unless the hyperlexicon answers: get the hyperlexicon running, never switch it off. No other repo owns a reader, and any other way of reading you find is old.
+- **To install and start everything:** install Elinor, from [scores-patch-points/elinor](https://github.com/scores-patch-points/elinor) (private: ask for access), and follow its README. Do not put the parts together by hand. The parts stand alone, write to one shared log, Pharos, and do not call each other; an Elinor instance joins them.
 
 ## What this repo is
-Level `L2-satellite`. Default branch `main`.
+One repo of the **nexus** (`scores-patch-points`). Level `L2-satellite`. Default branch `main`.
 
 *pkg `heimdall` · `scores-patch-points/heimdall`*
 
@@ -46,9 +49,7 @@ Level `L2-satellite`. Default branch `main`.
 - What has been tried and what is established: https://github.com/scores-patch-points/archive/blob/main/INDEX.md (private; or `gh api repos/scores-patch-points/archive/contents/INDEX.md -H "Accept: application/vnd.github.raw"`). Read it before you design an experiment; put finished or abandoned experiment work there.
 
 ## Reading (for future agents)
-- One reading path: Panini, `readDocument` in `reader/reading.js`; `readFull` (`reader/reading-full.js`) composes claims, notes and acts on it. Read Panini's `HOW-WE-READ.md` and `CANON.md` before touching reading (where they name Zenodotus `native/`, the reader is now Panini's `reader/`).
-- Read whole documents. Never `lexicon: false` (`readFull` defaults to it, so pass `lexicon: "hyperlexicon"`), never a degraded read, never your own tokenizer, parser or word-list reader.
-- Check the result's gaps, `aliasReport` and the capacities used (`capacitiesOf`). A gap is a failure to fix, not to hide; a clean gap list is not proof.
-- The hyperlexicon is asked over loopback through janus's door, which you start: in a janus checkout, `node native/organs/hyperlexicon/door.mjs --bin <store> --port 11450` (`HL_DOOR` names another address). With none running, a read names `hyperlexicon_unanswered`: start it, do not switch the hyperlexicon off.
+- Read Panini's `HOW-WE-READ.md` and `CANON.md` before touching reading (where they name Zenodotus `native/`, the reader is now Panini's `reader/`). `readFull` (`reader/reading-full.js`) composes claims, notes and acts on `readDocument`; pass it `lexicon: "hyperlexicon"`, because its own default, `false`, is refused.
+- Read whole documents. Never `lexicon: false`, never a degraded read, never your own tokenizer, parser or word-list reader. Check the result's gaps, `aliasReport` and the capacities used (`capacitiesOf`). A gap is a failure to fix, not to hide; a clean gap list is not proof.
 - Natural-language mechanics go in Panini. General, experience-based work that runs in EOT (or gets us there) goes in khora, janus or penelope and writes to that instance's shared pharos log.
-- A full read is handed, in the environment: `PHAROS_HOME` and `PHAROS_REPO` (a pharos checkout), `PHAROS` (the instance's log; unset, pharos picks its own), `KHORA_JANUS_HOME` (a janus checkout), `KHORA_PRIORS_DIR` (language priors, published as a Zenodotus release), `FOLD_FEATCTX_DIR` (else Panini's `tables/`), `FOLD_SUPPORT_AUX` (`tables/support-aux.json`, for janus's clause cutting), `FOLD_LIBRARY` (optional data library).
+- Only when you work on one part without an Elinor instance: the hyperlexicon is asked at `HL_DOOR` (default `http://127.0.0.1:11450`), which janus's `native/organs/hyperlexicon/door.mjs` serves, and a full read is also handed `PHAROS_HOME` and `PHAROS_REPO` (a pharos checkout), `PHAROS` (the instance's log; unset, pharos picks its own), `KHORA_JANUS_HOME` (a janus checkout), `KHORA_PRIORS_DIR` (language priors, published as a Zenodotus release), `FOLD_FEATCTX_DIR` (else Panini's `tables/`), `FOLD_SUPPORT_AUX` (`tables/support-aux.json`, for janus's clause cutting), `FOLD_LIBRARY` (optional data library).
