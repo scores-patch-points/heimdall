@@ -151,7 +151,10 @@ test("bridge: POST /api/providers/keys stores a key server-side and never echoes
   const addr = await bridge.listen();
   try {
     const base = `http://127.0.0.1:${addr.port}`;
-    const r = await post(base, "/api/providers/keys", { provider: "anthropic", key: "sk-ant-secret" });
+    const mine = { "x-heimdall-token": bridge.token };
+    // A page or program without the bridge's token may not set a key.
+    assert.equal((await post(base, "/api/providers/keys", { provider: "anthropic", key: "sk-ant-other" })).status, 401);
+    const r = await post(base, "/api/providers/keys", { provider: "anthropic", key: "sk-ant-secret" }, mine);
     assert.equal(r.status, 200);
     const j = await r.json();
     assert.equal(j.ok, true);
@@ -161,12 +164,13 @@ test("bridge: POST /api/providers/keys stores a key server-side and never echoes
     // It landed in the same file the CLI uses.
     const disk = JSON.parse(readFileSync(stateFile, "utf8"));
     assert.equal(disk.providerKeys.anthropic, "sk-ant-secret");
-    // The list route reports names only.
-    const list = await (await fetch(base + "/api/providers/keys")).json();
-    assert.deepEqual(list.providers, [{ provider: "anthropic", set: true }]);
+    // The list route reports names and a masked tail, never the key.
+    assert.equal((await fetch(base + "/api/providers/keys")).status, 401, "nor see which are set");
+    const list = await (await fetch(base + "/api/providers/keys", { headers: mine })).json();
+    assert.deepEqual(list.providers, [{ provider: "anthropic", set: true, masked: "••••cret", loaded: false, models: [] }], "its last four letters, and whether the bridge has loaded it");
     assert.equal(JSON.stringify(list).includes("sk-ant-secret"), false);
     // Removal clears it.
-    const rm = await post(base, "/api/providers/keys", { provider: "anthropic", remove: true });
+    const rm = await post(base, "/api/providers/keys", { provider: "anthropic", remove: true }, mine);
     assert.deepEqual((await rm.json()).configured, []);
   } finally {
     await bridge.close();
@@ -178,7 +182,7 @@ test("bridge: POST /api/providers/keys refuses an unknown provider", async () =>
   const bridge = createBridge({ port: 0, host: "127.0.0.1", dist: tmpdir(), upstream: "http://127.0.0.1:1", linksFile: join(tmpdir(), "h2-" + Date.now() + ".json"), stateFile });
   const addr = await bridge.listen();
   try {
-    const r = await post(`http://127.0.0.1:${addr.port}`, "/api/providers/keys", { provider: "notathing", key: "x" });
+    const r = await post(`http://127.0.0.1:${addr.port}`, "/api/providers/keys", { provider: "notathing", key: "x" }, { "x-heimdall-token": bridge.token });
     assert.equal(r.status, 400);
   } finally {
     await bridge.close();

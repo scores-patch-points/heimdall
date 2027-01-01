@@ -38,17 +38,14 @@ test("chatOpenAI streams tokens and measures TTFT and tokens/sec", async () => {
   assert.ok(out.ms >= 0);
 });
 
-test("chatOpenAI: 429 is a capacity signal, returned not thrown", async () => {
+test("chatOpenAI: 429 is a capacity signal: thrown with its status, and not as a timeout", async () => {
   const ff = async () => ({ ok: false, status: 429 });
-  const out = await chatOpenAI({ base: "https://x/v1", model: "m", fetchImpl: ff });
-  assert.equal(out.status, 429);
-  assert.equal(out.note, "rate-limited");
+  await assert.rejects(() => chatOpenAI({ base: "https://x/v1", model: "m", fetchImpl: ff }), (e) => e.status === 429 && !e.timedOut && e.beforeFirstToken === true);
 });
 
 test("chatOpenAI: 5xx is a capacity signal too", async () => {
   const ff = async () => ({ ok: false, status: 503 });
-  const out = await chatOpenAI({ base: "https://x/v1", model: "m", fetchImpl: ff });
-  assert.equal(out.status, 503);
+  await assert.rejects(() => chatOpenAI({ base: "https://x/v1", model: "m", fetchImpl: ff }), (e) => e.status === 503 && !e.timedOut && e.beforeFirstToken === true);
 });
 
 test("chatOpenAI: a timed-out lane throws with timedOut true, tokens 0", async () => {

@@ -37,13 +37,13 @@ function frontierExecutor() {
   };
 }
 
-async function withBridge(t, fn) {
+async function withBridge(t) {
   const calls = [];
   const bridge = createBridge({
     port: 0,
     host: "127.0.0.1",
     dist: null,
-    upstream: "http://127.0.0.1:11434",
+    upstream: "http://127.0.0.1:1",   // never this machine's own Ollama: what it holds is not what is tested
     passthrough: true,
     autoOpen: false,
     frontierExecutors: [frontierExecutor()],

@@ -73,7 +73,7 @@ test("ladder: a broken frontier falls to upstream and the drop is counted", asyn
     assert.equal(bridge.stats.passthrough, 1);
     assert.equal(bridge.stats.frontier, 0, "a failed frontier is never counted as served");
     const ledger = await (await fetch(base + "/api/ledger")).json();
-    assert.equal(ledger.entries.length, 0, "nothing inside the ladder served — upstream is unledgered (deterministic/local)");
+    assert.ok(ledger.entries.length > 0 && ledger.entries.every((e) => e.reason === "rung-failed" && e.actual.accepted === false), "each rung that failed is on the record, and none is said to have served: upstream is unledgered (deterministic/local)");
   } finally {
     await bridge.close();
     up.server.close();
@@ -126,10 +126,12 @@ test("ladder: a broken frontier steps down to a linked native app and the ledger
     assert.equal(bridge.stats.frontier, 0);
     assert.equal(bridge.stats.passthrough, 0, "upstream was never reached — a lower rung held");
     const ledger = await (await fetch(base + "/api/ledger")).json();
-    assert.equal(ledger.entries.length, 1);
-    assert.equal(ledger.entries[0].reason, "fell-through", "the record names the drop");
-    assert.equal(ledger.entries[0]._lane, "native", "the record names what ACTUALLY served");
-    assert.equal(ledger.entries[0].selected, "gpt-oss-120b");
+    const served = ledger.entries.filter((e) => e.reason !== "rung-failed"), failed = ledger.entries.filter((e) => e.reason === "rung-failed");
+    assert.equal(served.length, 1);
+    assert.equal(served[0].reason, "fell-through", "the record names the drop");
+    assert.equal(served[0]._lane, "native", "the record names what ACTUALLY served");
+    assert.equal(served[0].selected, "gpt-oss-120b");
+    assert.deepEqual(failed.map((e) => [e._lane, e.actual.accepted]), [["frontier", false]], "and the rung that failed first");
   } finally {
     await bridge.close();
     up.server.close();
