@@ -13,6 +13,10 @@ browser, and streams answers back to you.
 > server, so nobody has to ride on someone else's Matrix account or server. Everything
 > below this note describes the distributed-inference work, which is unchanged.
 
+> **Sharing and delivery (2027-01):** Heimdall decides who gets what, when and by which way, on one
+> device and across several; hyphae is the protocols underneath. That work is in
+> [`share/`](share/README.md).
+
 > **The whole map:** [ACTIVITIES.md](ACTIVITIES.md) documents every layer of
 > heimdall's work — the doors, the gate, the degradation ladder (a higher
 > rung that breaks steps down to the next and the record shows the drop), the
