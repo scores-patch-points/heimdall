@@ -7,8 +7,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "test": "node --test src/ share/test/",
-    "test:share": "node --test share/test/",
+    "test": "node --test src/ share/test/ share/test-timed/",
+    "test:share": "node --test share/test/*.test.mjs share/test-timed/*.test.mjs",
     "preview": "vite preview",
     "icons": "node scripts/gen-icons.mjs",
     "invite": "node bin/heimdall.mjs invite",

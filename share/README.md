@@ -27,7 +27,9 @@ The device manages itself, unless Heimdall can show that stepping in helps. Each
 | `line-share.mjs` | how much of the connection large transfers may use |
 | `mover.mjs` | keeps what is likely to be read next on a faster place. Simulated only: nothing calls it yet |
 
-Each needs only Node, and nothing from another repo. `npm run test:share` runs their tests.
+Each needs only Node, and nothing from another repo. `npm run test:share` runs their tests; those that measure time are in `test-timed/`, since a crowded machine can fail them.
+
+**It comes with every instance:** `instance.json` at the top of this repo is all an instance asks of a part (Pharos `instance/README.md`). It offers the files above by role (`share.line`, `share.worth`, `share.left`, `share.connection`). No other part asks for them yet.
 
     node share/load.mjs -- 'command'     wait for a turn, then run it
     node share/load.mjs --show           what runs, what waits

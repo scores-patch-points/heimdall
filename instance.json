@@ -1,0 +1,11 @@
+{
+ "offers": {
+  "share.line": "share/load.mjs",
+  "share.worth": "share/worth.mjs",
+  "share.left": "share/left.mjs",
+  "share.connection": "share/line-share.mjs"
+ },
+ "tests": [
+  "share/test"
+ ]
+}

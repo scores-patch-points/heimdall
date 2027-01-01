@@ -10,7 +10,7 @@ const T = '/var/folders/x/T', row = (pid, ppid, command, more = {}) => ({ pid, p
 const browser = `/x/Google Chrome --headless=new --user-data-dir=${T}/mesh-1/phone --no-first-run`, say = (rows, o = {}) => left(rows, { net: [], cwd: new Map(), temp: [T], uid: 5, servers: true, ...o }).map((x) => [x.kind, ...x.pids]);
 test('an abandoned hidden browser goes, with all its parts counted; nothing else that only looks like it', () => {
   assert.deepEqual(say([row(10, 1, browser), row(11, 10, 'helper')]), [['browser', 10, 11]]);
-  for (const [why, r] of [['its script still runs', row(10, 7, browser)], ['young', row(10, 1, browser, { age: OLD - 1 })], ['another person\'s', row(10, 1, browser, { uid: 6 })], ['a window', row(10, 1, browser.replace(' --headless=new', ''))], ['a real profile', row(10, 1, browser.replace(T, '/Users/a/Library'))]]) assert.deepEqual(say([r]), [], why);
+  for (const [why, r] of [['its script still runs', row(10, 7, browser)], ['young', row(10, 1, browser, { age: OLD - 1 })], ['another person\'s', row(10, 1, browser, { uid: 6 })], ['a window', row(10, 1, browser.replace(' --headless=new', ''))], ['a real profile', row(10, 1, browser.replace(T, '/somewhere/Library'))]]) assert.deepEqual(say([r]), [], why);
 });
 test('not while somebody is connected to it, or names its folder', () => {
   const net = netOf('p10\nn127.0.0.1:9222\np77\nn127.0.0.1:5000->127.0.0.1:9222\n'); assert.deepEqual(say([row(10, 1, browser)], { net }), []); assert.deepEqual(say([row(10, 1, browser)], { net: net.slice(0, 1) }), [['browser', 10]]);
